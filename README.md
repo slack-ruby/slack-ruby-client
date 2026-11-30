@@ -53,7 +53,7 @@ A Ruby client for the Slack [Web](https://docs.slack.dev/apis/web-api/) and [Eve
     - [Send a Message](#send-a-message)
     - [Get Channel Info](#get-channel-info-1)
     - [List Users](#list-users)
-- [Sponsorship and Enterprise Support](#sponsorship-and-enterprise-support)
+- [Sponsorship](#sponsorship)
 - [History](#history)
 - [Security](#security)
 - [Contributing](#contributing)
@@ -639,11 +639,9 @@ $ slack users list | jq '.members | map({(.id): .name})'
 
 See `slack help` for a complete command-line reference.
 
-## Sponsorship and Enterprise Support
+## Sponsorship
 
 This library was created and has been maintained for a decade by [@dblock](https://github.com/dblock). Please consider [a sponsorship](https://github.com/sponsors/dblock).
-
-Enterprise Support is available as part of a [Tidelift Subscription](https://tidelift.com/subscription/request-a-demo?utm_source=rubygems-slack-ruby-client&utm_medium=referral&utm_campaign=enterprise).
 
 ## History
 

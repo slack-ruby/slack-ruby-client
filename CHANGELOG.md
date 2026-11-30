@@ -1,6 +1,7 @@
 ### 3.4.1 (Next)
 
 * [#620](https://github.com/slack-ruby/slack-ruby-client/pull/620): Fix Hashie 6 logging key conflict warnings for `Slack::Messages::Message`, require Hashie 3.5.6 or newer - [@thomasklemm](https://github.com/thomasklemm).
+* [#621](https://github.com/slack-ruby/slack-ruby-client/pull/621): Remove Tidelift, report vulnerabilities privately on GitHub - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 3.4.0 (2026/11/24)
