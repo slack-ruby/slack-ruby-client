@@ -12,11 +12,11 @@ module Slack
           c.flag 'channel_id', desc: 'Channel to add bookmark in. Required for public channels.'
           c.flag 'title', desc: 'Title for the bookmark.'
           c.flag 'link', desc: 'Link to bookmark.'
-          c.flag 'type', desc: 'Type of the bookmark i.e link.'
+          c.flag 'type', desc: 'Type of the bookmark: link, or local_folder to create a folder.'
           c.flag 'emoji', desc: 'Emoji tag to apply to the link.'
           c.flag 'entity_id', desc: 'ID of the entity being bookmarked. Only applies to message and file types.'
           c.flag 'access_level', desc: "The level that we are setting the file's permission to (read or write)."
-          c.flag 'parent_id', desc: "Id of this bookmark's parent."
+          c.flag 'parent_id', desc: 'ID of the folder to add this link to. Must be a local_folder bookmark.'
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.bookmarks_add(options))
           end
@@ -39,6 +39,7 @@ module Slack
         g.long_desc %( List bookmark for the channel. )
         g.command 'list' do |c|
           c.flag 'channel_id', desc: 'Channel to list bookmarks in. Required for public channels.'
+          c.flag 'include_folders', desc: 'Set to true to include folders in the results.'
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.bookmarks_list(options))
           end

@@ -97,6 +97,9 @@ require_relative 'endpoints/slackLists'
 require_relative 'endpoints/slackLists_access'
 require_relative 'endpoints/slackLists_download'
 require_relative 'endpoints/slackLists_items'
+require_relative 'endpoints/slackbot_skillSets'
+require_relative 'endpoints/slackbot_skillSets_items'
+require_relative 'endpoints/slackbot_skillSets_library'
 require_relative 'endpoints/slackbot_skills'
 require_relative 'endpoints/slackbot_skills_library'
 require_relative 'endpoints/stars'
@@ -220,6 +223,9 @@ module Slack
         include SlackListsAccess
         include SlackListsDownload
         include SlackListsItems
+        include SlackbotSkillsets
+        include SlackbotSkillsetsItems
+        include SlackbotSkillsetsLibrary
         include SlackbotSkills
         include SlackbotSkillsLibrary
         include Stars

@@ -6,10 +6,31 @@ module Slack
     class App
       desc 'AppsUserConnection methods.'
       command 'apps_user_connection' do |g|
+        g.desc 'Updates the connection status between an app and many users in one call, for backfilling an existing user base.'
+        g.long_desc %( Updates the connection status between an app and many users in one call, for backfilling an existing user base. )
+        g.command 'bulkUpdate' do |c|
+          c.flag 'connected_user_ids', desc: 'IDs of users connected to the app. One of connected_user_ids or disconnected_user_ids is required; combined they may not exceed 1000.'
+          c.flag 'disconnected_user_ids', desc: 'IDs of users not connected to the app. One of connected_user_ids or disconnected_user_ids is required; combined they may not exceed 1000.'
+          c.action do |_global_options, options, _args|
+            puts JSON.dump(@client.apps_user_connection_bulkUpdate(options))
+          end
+        end
+
+        g.desc 'Opens or updates a standardized authentication modal for the calling app. Pass trigger_id to open a modal, or user_id to update the one already open for that user.'
+        g.long_desc %( Opens or updates a standardized authentication modal for the calling app. Pass trigger_id to open a modal, or user_id to update the one already open for that user. )
+        g.command 'requestAuth' do |c|
+          c.flag 'trigger_id', desc: 'The trigger_id from the user_connection event. Opens a new modal. When primary_provider has an auth_url, Slack may open it for the user immediately instead.'
+          c.flag 'user_id', desc: 'The user whose auth modal to update. Required when trigger_id is omitted, and ignored when it is present.'
+          c.flag 'primary_provider', desc: "The connection to render. Its icon_url defaults to the app's own avatar when omitted."
+          c.action do |_global_options, options, _args|
+            puts JSON.dump(@client.apps_user_connection_requestAuth(options))
+          end
+        end
+
         g.desc 'Updates the connection status between a user and an app.'
         g.long_desc %( Updates the connection status between a user and an app. )
         g.command 'update' do |c|
-          c.flag 'user_id', desc: 'The ID of the user for the status update.'
+          c.flag 'user_id', desc: 'The ID of the user whose connection status is being updated.'
           c.flag 'status', desc: 'The status that should be set for the user.'
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.apps_user_connection_update(options))

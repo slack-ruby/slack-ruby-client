@@ -5,6 +5,11 @@ require 'spec_helper'
 
 RSpec.describe Slack::Web::Api::Endpoints::AppsUserConnection do
   let(:client) { Slack::Web::Client.new }
+  context 'apps.user.connection_requestAuth' do
+    it 'requires primary_provider' do
+      expect { client.apps_user_connection_requestAuth }.to raise_error ArgumentError, /Required arguments :primary_provider missing/
+    end
+  end
   context 'apps.user.connection_update' do
     it 'requires user_id' do
       expect { client.apps_user_connection_update(status: %q[connected]) }.to raise_error ArgumentError, /Required arguments :user_id missing/
