@@ -16,7 +16,7 @@ module Slack
           # @option options [string] :link
           #   Link to bookmark.
           # @option options [string] :type
-          #   Type of the bookmark i.e link.
+          #   Type of the bookmark: link, or local_folder to create a folder.
           # @option options [string] :emoji
           #   Emoji tag to apply to the link.
           # @option options [string] :entity_id
@@ -24,7 +24,7 @@ module Slack
           # @option options [enum] :access_level
           #   The level that we are setting the file's permission to (read or write).
           # @option options [string] :parent_id
-          #   Id of this bookmark's parent.
+          #   ID of the folder to add this link to. Must be a local_folder bookmark.
           # @see https://api.slack.com/methods/bookmarks.add
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/bookmarks/bookmarks.add.json
           def bookmarks_add(options = {})
@@ -57,6 +57,8 @@ module Slack
           #
           # @option options [string] :channel_id
           #   Channel to list bookmarks in. Required for public channels.
+          # @option options [boolean] :include_folders
+          #   Set to true to include folders in the results.
           # @see https://api.slack.com/methods/bookmarks.list
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/bookmarks/bookmarks.list.json
           def bookmarks_list(options = {})

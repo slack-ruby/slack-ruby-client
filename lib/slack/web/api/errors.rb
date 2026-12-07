@@ -15,6 +15,8 @@ module Slack
         class AdminUnauthorized < SlackError; end
         class AgentPromptDisplayNotAllowed < SlackError; end
         class AgentRequired < SlackError; end
+        class AgentSkillLimitReached < SlackError; end
+        class AiExcludedFile < SlackError; end
         class AlreadyASkill < SlackError; end
         class AlreadyApproved < SlackError; end
         class AlreadyArchived < SlackError; end
@@ -27,17 +29,19 @@ module Slack
         class AlreadyReacted < SlackError; end
         class AlreadyStarred < SlackError; end
         class AltTxtTooLarge < SlackError; end
+        class AmbiguousViewKey < SlackError; end
         class AnalyticsUnavailable < SlackError; end
         class AppAccessRestricted < SlackError; end
         class AppAclNotFound < SlackError; end
         class AppAclWriteFailed < SlackError; end
         class AppCannotJoinChannel < SlackError; end
         class AppEditDisabled < SlackError; end
+        class AppIdMismatch < SlackError; end
         class AppManagementAppNotInstalledOnOrg < SlackError; end
         class AppMissingActionUrl < SlackError; end
         class AppNotAdminApproved < SlackError; end
+        class AppNotAgent < SlackError; end
         class AppNotEligible < SlackError; end
-        class AppNotEligibleForAutoInstall < SlackError; end
         class AppNotFound < SlackError; end
         class AppNotHosted < SlackError; end
         class AppNotManaged < SlackError; end
@@ -55,8 +59,8 @@ module Slack
         class AttachmentPayloadLimitExceeded < SlackError; end
         class AudienceTooLarge < SlackError; end
         class AuthMismatch < SlackError; end
+        class AuthUrlHostNotRegistered < SlackError; end
         class AuthorizationNotFound < SlackError; end
-        class AutoInstallRuleCreationFailed < SlackError; end
         class AutoProvisionFailure < SlackError; end
         class AutoProvisionRequired < SlackError; end
         class BadClientSecret < SlackError; end
@@ -185,8 +189,10 @@ module Slack
         class ConnectedUserDenied < SlackError; end
         class ConnectionLimitExceeded < SlackError; end
         class ConnectionLimitExceededPending < SlackError; end
+        class ContentFileIdConflict < SlackError; end
         class ContentTooLarge < SlackError; end
         class ContextChannelNotFound < SlackError; end
+        class ConversionAlreadyStarted < SlackError; end
         class CouldNotArchiveChannel < SlackError; end
         class CouldNotConvertChannel < SlackError; end
         class CouldNotCreateChannel < SlackError; end
@@ -202,6 +208,8 @@ module Slack
         class CouldNotSetRetention < SlackError; end
         class CouldNotSetTeamsForChannel < SlackError; end
         class CouldNotUnarchiveChannel < SlackError; end
+        class CspFileIdConflict < SlackError; end
+        class CustomCategoryNotFound < SlackError; end
         class CustomIntegrationNotAllowedAtEnterprise < SlackError; end
         class DataNotAvailable < SlackError; end
         class DataNotAvailableForDate < SlackError; end
@@ -216,7 +224,9 @@ module Slack
         class DescriptionTooLong < SlackError; end
         class DifferentTeamOwnsMessageMetadataForChannel < SlackError; end
         class DisallowedAction < SlackError; end
+        class DisconnectUrlHostNotRegistered < SlackError; end
         class DiscoverabilitySettingInvalid < SlackError; end
+        class DisplayNameRequired < SlackError; end
         class DisplayNameTooLong < SlackError; end
         class DomainTaken < SlackError; end
         class DraftAlreadyDeleted < SlackError; end
@@ -331,21 +341,28 @@ module Slack
         class FeatureNotEnabled < SlackError; end
         class FetchMembersFailed < SlackError; end
         class FileAlreadyAdded < SlackError; end
+        class FileAlreadyAttached < SlackError; end
         class FileChannelRenameError < SlackError; end
         class FileCommentNotFound < SlackError; end
+        class FileContentFetchFailed < SlackError; end
         class FileDeleted < SlackError; end
         class FileDeletingDisabled < SlackError; end
+        class FileEditingDisabled < SlackError; end
+        class FileEmpty < SlackError; end
         class FileIsDeleted < SlackError; end
         class FileNotFound < SlackError; end
+        class FileNotReady < SlackError; end
         class FileNotShared < SlackError; end
         class FileNotYetAvailable < SlackError; end
         class FileShareLimitReached < SlackError; end
+        class FileSharingBlocked < SlackError; end
         class FileTypeNotAllowed < SlackError; end
         class FileUnderReview < SlackError; end
         class FileUpdateFailed < SlackError; end
         class FileUploadSizeRestricted < SlackError; end
         class FileUploadsDisabled < SlackError; end
         class FileUploadsExceptImagesDisabled < SlackError; end
+        class FolderNotEmpty < SlackError; end
         class ForbiddenHandle < SlackError; end
         class ForbiddenName < SlackError; end
         class ForbiddenTeam < SlackError; end
@@ -374,6 +391,7 @@ module Slack
         class InsufficientPermissions < SlackError; end
         class InsufficientPermissionsToShareChannel < SlackError; end
         class InternalError < SlackError; end
+        class InvalidAccessoryUrl < SlackError; end
         class InvalidAction < SlackError; end
         class InvalidActionToken < SlackError; end
         class InvalidActor < SlackError; end
@@ -391,6 +409,7 @@ module Slack
         class InvalidAudTenant < SlackError; end
         class InvalidAudience < SlackError; end
         class InvalidAuth < SlackError; end
+        class InvalidAuthUrl < SlackError; end
         class InvalidBlocks < SlackError; end
         class InvalidBlocksFormat < SlackError; end
         class InvalidBookmarkType < SlackError; end
@@ -419,6 +438,7 @@ module Slack
         class InvalidCursor < SlackError; end
         class InvalidDatastore < SlackError; end
         class InvalidDate < SlackError; end
+        class InvalidDisconnectUrl < SlackError; end
         class InvalidDomains < SlackError; end
         class InvalidDuration < SlackError; end
         class InvalidEmail < SlackError; end
@@ -431,6 +451,9 @@ module Slack
         class InvalidExp < SlackError; end
         class InvalidExternalId < SlackError; end
         class InvalidFieldOrData < SlackError; end
+        class InvalidFileEncoding < SlackError; end
+        class InvalidFileType < SlackError; end
+        class InvalidFilter < SlackError; end
         class InvalidFormData < SlackError; end
         class InvalidGrant < SlackError; end
         class InvalidGrantType < SlackError; end
@@ -471,6 +494,8 @@ module Slack
         class InvalidPermissions < SlackError; end
         class InvalidPhoneNumber < SlackError; end
         class InvalidPostType < SlackError; end
+        class InvalidPrStatus < SlackError; end
+        class InvalidPrUrl < SlackError; end
         class InvalidPresence < SlackError; end
         class InvalidPrimaryColumn < SlackError; end
         class InvalidPrivacy < SlackError; end
@@ -636,6 +661,7 @@ module Slack
         class MissingSubIdIssuer < SlackError; end
         class MissingSubIdNameid < SlackError; end
         class MissingSubteamName < SlackError; end
+        class MissingTarget < SlackError; end
         class MissingTargetTeam < SlackError; end
         class MissingTeam < SlackError; end
         class MissingThreadTs < SlackError; end
@@ -695,6 +721,7 @@ module Slack
         class NoText < SlackError; end
         class NoTokensFound < SlackError; end
         class NoUser < SlackError; end
+        class NoUserIds < SlackError; end
         class NoUserScopes < SlackError; end
         class NoUsersProvided < SlackError; end
         class NoValidChannels < SlackError; end
@@ -707,7 +734,6 @@ module Slack
         class NotAgentChannel < SlackError; end
         class NotAllowed < SlackError; end
         class NotAllowedForGridWorkspace < SlackError; end
-        class NotAllowedToCreateAutomationRule < SlackError; end
         class NotAllowedTokenType < SlackError; end
         class NotAnAdmin < SlackError; end
         class NotAnEnterprise < SlackError; end
@@ -773,6 +799,7 @@ module Slack
         class PostContentsTooLarge < SlackError; end
         class PostingToChannelDenied < SlackError; end
         class PostingToGeneralChannelDenied < SlackError; end
+        class PrLinkFailed < SlackError; end
         class PreviewFeatureNotAvailable < SlackError; end
         class PrimaryUsergroupNotFound < SlackError; end
         class ProfileSetFailed < SlackError; end
@@ -822,8 +849,13 @@ module Slack
         class SessionNotFound < SlackError; end
         class SessionResetNotAllowed < SlackError; end
         class SharedChannelDenied < SlackError; end
+        class SkillEnabledForOtherAgent < SlackError; end
         class SkillNotFound < SlackError; end
         class SkillNotVisibleToAudience < SlackError; end
+        class SkillSetCreationFailed < SlackError; end
+        class SkillSetDeleteFailed < SlackError; end
+        class SkillSetNotFound < SlackError; end
+        class SkillSetUpdateFailed < SlackError; end
         class SlackConnectBlockedFileType < SlackError; end
         class SlackConnectCanvasSharingBlocked < SlackError; end
         class SlackConnectClipSharingBlocked < SlackError; end
@@ -895,6 +927,7 @@ module Slack
         class TooManyNamedEntities < SlackError; end
         class TooManyPins < SlackError; end
         class TooManyProperties < SlackError; end
+        class TooManyPullRequestViews < SlackError; end
         class TooManyReactions < SlackError; end
         class TooManyRequests < SlackError; end
         class TooManySearchResults < SlackError; end
@@ -938,6 +971,7 @@ module Slack
         class UnsupportedArguments < SlackError; end
         class UnsupportedEnvironmentVariant < SlackError; end
         class UnsupportedGrantType < SlackError; end
+        class UnsupportedPrHost < SlackError; end
         class UnsupportedSubIdFormat < SlackError; end
         class UnsupportedTeamType < SlackError; end
         class UpdateFailed < SlackError; end
@@ -953,6 +987,7 @@ module Slack
         class UserCannotManagePublicChannels < SlackError; end
         class UserCannotManageWorkspace < SlackError; end
         class UserChannelLimitExceeded < SlackError; end
+        class UserConnectionsNotEnabled < SlackError; end
         class UserDisabled < SlackError; end
         class UserDoesNotOwnChannel < SlackError; end
         class UserEmailUnverified < SlackError; end
@@ -981,9 +1016,13 @@ module Slack
         class UsersListNotSupplied < SlackError; end
         class UsersNotFound < SlackError; end
         class ValidationErrors < SlackError; end
+        class ViewArchivedNotSupported < SlackError; end
         class ViewCreationFailed < SlackError; end
+        class ViewIdNotEnabled < SlackError; end
         class ViewNotFound < SlackError; end
+        class ViewOpenFailed < SlackError; end
         class ViewRemoveFailed < SlackError; end
+        class ViewSourceConflict < SlackError; end
         class ViewTooLarge < SlackError; end
         class VisibilityIsNotNamedEntities < SlackError; end
         class VisibleGroupNeedsHandle < SlackError; end
@@ -1003,6 +1042,8 @@ module Slack
           'admin_unauthorized' => AdminUnauthorized,
           'agent_prompt_display_not_allowed' => AgentPromptDisplayNotAllowed,
           'agent_required' => AgentRequired,
+          'agent_skill_limit_reached' => AgentSkillLimitReached,
+          'ai_excluded_file' => AiExcludedFile,
           'already_a_skill' => AlreadyASkill,
           'already_approved' => AlreadyApproved,
           'already_archived' => AlreadyArchived,
@@ -1015,17 +1056,19 @@ module Slack
           'already_reacted' => AlreadyReacted,
           'already_starred' => AlreadyStarred,
           'alt_txt_too_large' => AltTxtTooLarge,
+          'ambiguous_view_key' => AmbiguousViewKey,
           'analytics_unavailable' => AnalyticsUnavailable,
           'app_access_restricted' => AppAccessRestricted,
           'app_acl_not_found' => AppAclNotFound,
           'app_acl_write_failed' => AppAclWriteFailed,
           'app_cannot_join_channel' => AppCannotJoinChannel,
           'app_edit_disabled' => AppEditDisabled,
+          'app_id_mismatch' => AppIdMismatch,
           'app_management_app_not_installed_on_org' => AppManagementAppNotInstalledOnOrg,
           'app_missing_action_url' => AppMissingActionUrl,
           'app_not_admin_approved' => AppNotAdminApproved,
+          'app_not_agent' => AppNotAgent,
           'app_not_eligible' => AppNotEligible,
-          'app_not_eligible_for_auto_install' => AppNotEligibleForAutoInstall,
           'app_not_found' => AppNotFound,
           'app_not_hosted' => AppNotHosted,
           'app_not_managed' => AppNotManaged,
@@ -1043,8 +1086,8 @@ module Slack
           'attachment_payload_limit_exceeded' => AttachmentPayloadLimitExceeded,
           'audience_too_large' => AudienceTooLarge,
           'auth_mismatch' => AuthMismatch,
+          'auth_url_host_not_registered' => AuthUrlHostNotRegistered,
           'authorization_not_found' => AuthorizationNotFound,
-          'auto_install_rule_creation_failed' => AutoInstallRuleCreationFailed,
           'auto_provision_failure' => AutoProvisionFailure,
           'auto_provision_required' => AutoProvisionRequired,
           'bad_client_secret' => BadClientSecret,
@@ -1173,8 +1216,10 @@ module Slack
           'connected_user_denied' => ConnectedUserDenied,
           'connection_limit_exceeded' => ConnectionLimitExceeded,
           'connection_limit_exceeded_pending' => ConnectionLimitExceededPending,
+          'content_file_id_conflict' => ContentFileIdConflict,
           'content_too_large' => ContentTooLarge,
           'context_channel_not_found' => ContextChannelNotFound,
+          'conversion_already_started' => ConversionAlreadyStarted,
           'could_not_archive_channel' => CouldNotArchiveChannel,
           'could_not_convert_channel' => CouldNotConvertChannel,
           'could_not_create_channel' => CouldNotCreateChannel,
@@ -1190,6 +1235,8 @@ module Slack
           'could_not_set_retention' => CouldNotSetRetention,
           'could_not_set_teams_for_channel' => CouldNotSetTeamsForChannel,
           'could_not_unarchive_channel' => CouldNotUnarchiveChannel,
+          'csp_file_id_conflict' => CspFileIdConflict,
+          'custom_category_not_found' => CustomCategoryNotFound,
           'custom_integration_not_allowed_at_enterprise' => CustomIntegrationNotAllowedAtEnterprise,
           'data_not_available' => DataNotAvailable,
           'data_not_available_for_date' => DataNotAvailableForDate,
@@ -1204,7 +1251,9 @@ module Slack
           'description_too_long' => DescriptionTooLong,
           'different_team_owns_message_metadata_for_channel' => DifferentTeamOwnsMessageMetadataForChannel,
           'disallowed_action' => DisallowedAction,
+          'disconnect_url_host_not_registered' => DisconnectUrlHostNotRegistered,
           'discoverability_setting_invalid' => DiscoverabilitySettingInvalid,
+          'display_name_required' => DisplayNameRequired,
           'display_name_too_long' => DisplayNameTooLong,
           'domain_taken' => DomainTaken,
           'draft_already_deleted' => DraftAlreadyDeleted,
@@ -1319,21 +1368,28 @@ module Slack
           'feature_not_enabled' => FeatureNotEnabled,
           'fetch_members_failed' => FetchMembersFailed,
           'file_already_added' => FileAlreadyAdded,
+          'file_already_attached' => FileAlreadyAttached,
           'file_channel_rename_error' => FileChannelRenameError,
           'file_comment_not_found' => FileCommentNotFound,
+          'file_content_fetch_failed' => FileContentFetchFailed,
           'file_deleted' => FileDeleted,
           'file_deleting_disabled' => FileDeletingDisabled,
+          'file_editing_disabled' => FileEditingDisabled,
+          'file_empty' => FileEmpty,
           'file_is_deleted' => FileIsDeleted,
           'file_not_found' => FileNotFound,
+          'file_not_ready' => FileNotReady,
           'file_not_shared' => FileNotShared,
           'file_not_yet_available' => FileNotYetAvailable,
           'file_share_limit_reached' => FileShareLimitReached,
+          'file_sharing_blocked' => FileSharingBlocked,
           'file_type_not_allowed' => FileTypeNotAllowed,
           'file_under_review' => FileUnderReview,
           'file_update_failed' => FileUpdateFailed,
           'file_upload_size_restricted' => FileUploadSizeRestricted,
           'file_uploads_disabled' => FileUploadsDisabled,
           'file_uploads_except_images_disabled' => FileUploadsExceptImagesDisabled,
+          'folder_not_empty' => FolderNotEmpty,
           'forbidden_handle' => ForbiddenHandle,
           'forbidden_name' => ForbiddenName,
           'forbidden_team' => ForbiddenTeam,
@@ -1362,6 +1418,7 @@ module Slack
           'insufficient_permissions' => InsufficientPermissions,
           'insufficient_permissions_to_share_channel' => InsufficientPermissionsToShareChannel,
           'internal_error' => InternalError,
+          'invalid_accessory_url' => InvalidAccessoryUrl,
           'invalid_action' => InvalidAction,
           'invalid_action_token' => InvalidActionToken,
           'invalid_actor' => InvalidActor,
@@ -1379,6 +1436,7 @@ module Slack
           'invalid_aud_tenant' => InvalidAudTenant,
           'invalid_audience' => InvalidAudience,
           'invalid_auth' => InvalidAuth,
+          'invalid_auth_url' => InvalidAuthUrl,
           'invalid_blocks' => InvalidBlocks,
           'invalid_blocks_format' => InvalidBlocksFormat,
           'invalid_bookmark_type' => InvalidBookmarkType,
@@ -1407,6 +1465,7 @@ module Slack
           'invalid_cursor' => InvalidCursor,
           'invalid_datastore' => InvalidDatastore,
           'invalid_date' => InvalidDate,
+          'invalid_disconnect_url' => InvalidDisconnectUrl,
           'invalid_domains' => InvalidDomains,
           'invalid_duration' => InvalidDuration,
           'invalid_email' => InvalidEmail,
@@ -1419,6 +1478,9 @@ module Slack
           'invalid_exp' => InvalidExp,
           'invalid_external_id' => InvalidExternalId,
           'invalid_field_or_data' => InvalidFieldOrData,
+          'invalid_file_encoding' => InvalidFileEncoding,
+          'invalid_file_type' => InvalidFileType,
+          'invalid_filter' => InvalidFilter,
           'invalid_form_data' => InvalidFormData,
           'invalid_grant' => InvalidGrant,
           'invalid_grant_type' => InvalidGrantType,
@@ -1459,6 +1521,8 @@ module Slack
           'invalid_permissions' => InvalidPermissions,
           'invalid_phone_number' => InvalidPhoneNumber,
           'invalid_post_type' => InvalidPostType,
+          'invalid_pr_status' => InvalidPrStatus,
+          'invalid_pr_url' => InvalidPrUrl,
           'invalid_presence' => InvalidPresence,
           'invalid_primary_column' => InvalidPrimaryColumn,
           'invalid_privacy' => InvalidPrivacy,
@@ -1624,6 +1688,7 @@ module Slack
           'missing_sub_id_issuer' => MissingSubIdIssuer,
           'missing_sub_id_nameid' => MissingSubIdNameid,
           'missing_subteam_name' => MissingSubteamName,
+          'missing_target' => MissingTarget,
           'missing_target_team' => MissingTargetTeam,
           'missing_team' => MissingTeam,
           'missing_thread_ts' => MissingThreadTs,
@@ -1683,6 +1748,7 @@ module Slack
           'no_text' => NoText,
           'no_tokens_found' => NoTokensFound,
           'no_user' => NoUser,
+          'no_user_ids' => NoUserIds,
           'no_user_scopes' => NoUserScopes,
           'no_users_provided' => NoUsersProvided,
           'no_valid_channels' => NoValidChannels,
@@ -1695,7 +1761,6 @@ module Slack
           'not_agent_channel' => NotAgentChannel,
           'not_allowed' => NotAllowed,
           'not_allowed_for_grid_workspace' => NotAllowedForGridWorkspace,
-          'not_allowed_to_create_automation_rule' => NotAllowedToCreateAutomationRule,
           'not_allowed_token_type' => NotAllowedTokenType,
           'not_an_admin' => NotAnAdmin,
           'not_an_enterprise' => NotAnEnterprise,
@@ -1761,6 +1826,7 @@ module Slack
           'post_contents_too_large' => PostContentsTooLarge,
           'posting_to_channel_denied' => PostingToChannelDenied,
           'posting_to_general_channel_denied' => PostingToGeneralChannelDenied,
+          'pr_link_failed' => PrLinkFailed,
           'preview_feature_not_available' => PreviewFeatureNotAvailable,
           'primary_usergroup_not_found' => PrimaryUsergroupNotFound,
           'profile_set_failed' => ProfileSetFailed,
@@ -1810,8 +1876,13 @@ module Slack
           'session_not_found' => SessionNotFound,
           'session_reset_not_allowed' => SessionResetNotAllowed,
           'shared_channel_denied' => SharedChannelDenied,
+          'skill_enabled_for_other_agent' => SkillEnabledForOtherAgent,
           'skill_not_found' => SkillNotFound,
           'skill_not_visible_to_audience' => SkillNotVisibleToAudience,
+          'skill_set_creation_failed' => SkillSetCreationFailed,
+          'skill_set_delete_failed' => SkillSetDeleteFailed,
+          'skill_set_not_found' => SkillSetNotFound,
+          'skill_set_update_failed' => SkillSetUpdateFailed,
           'slack_connect_blocked_file_type' => SlackConnectBlockedFileType,
           'slack_connect_canvas_sharing_blocked' => SlackConnectCanvasSharingBlocked,
           'slack_connect_clip_sharing_blocked' => SlackConnectClipSharingBlocked,
@@ -1883,6 +1954,7 @@ module Slack
           'too_many_named_entities' => TooManyNamedEntities,
           'too_many_pins' => TooManyPins,
           'too_many_properties' => TooManyProperties,
+          'too_many_pull_request_views' => TooManyPullRequestViews,
           'too_many_reactions' => TooManyReactions,
           'too_many_requests' => TooManyRequests,
           'too_many_search_results' => TooManySearchResults,
@@ -1926,6 +1998,7 @@ module Slack
           'unsupported_arguments' => UnsupportedArguments,
           'unsupported_environment_variant' => UnsupportedEnvironmentVariant,
           'unsupported_grant_type' => UnsupportedGrantType,
+          'unsupported_pr_host' => UnsupportedPrHost,
           'unsupported_sub_id_format' => UnsupportedSubIdFormat,
           'unsupported_team_type' => UnsupportedTeamType,
           'update_failed' => UpdateFailed,
@@ -1941,6 +2014,7 @@ module Slack
           'user_cannot_manage_public_channels' => UserCannotManagePublicChannels,
           'user_cannot_manage_workspace' => UserCannotManageWorkspace,
           'user_channel_limit_exceeded' => UserChannelLimitExceeded,
+          'user_connections_not_enabled' => UserConnectionsNotEnabled,
           'user_disabled' => UserDisabled,
           'user_does_not_own_channel' => UserDoesNotOwnChannel,
           'user_email_unverified' => UserEmailUnverified,
@@ -1969,9 +2043,13 @@ module Slack
           'users_list_not_supplied' => UsersListNotSupplied,
           'users_not_found' => UsersNotFound,
           'validation_errors' => ValidationErrors,
+          'view_archived_not_supported' => ViewArchivedNotSupported,
           'view_creation_failed' => ViewCreationFailed,
+          'view_id_not_enabled' => ViewIdNotEnabled,
           'view_not_found' => ViewNotFound,
+          'view_open_failed' => ViewOpenFailed,
           'view_remove_failed' => ViewRemoveFailed,
+          'view_source_conflict' => ViewSourceConflict,
           'view_too_large' => ViewTooLarge,
           'visibility_is_not_named_entities' => VisibilityIsNotNamedEntities,
           'visible_group_needs_handle' => VisibleGroupNeedsHandle,

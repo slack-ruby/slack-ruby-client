@@ -9,7 +9,7 @@ module Slack
         g.desc 'Lists metadata for skills owned by the organization, including invite-only skills.'
         g.long_desc %( Lists metadata for skills owned by the organization, including invite-only skills. )
         g.command 'list' do |c|
-          c.flag 'category', desc: 'Only return skills in this category.'
+          c.flag 'category', desc: 'Only return skills in this built-in category. Cannot be combined with custom_category_id.'
           c.flag 'cursor', desc: 'Continuation from the previous page. Keep all filters and sorting unchanged. Pages can be empty while a continuation remains; continue until next_cursor is empty. Changes during traversal may move results; pagination is not a snapshot.'
           c.flag 'limit', desc: 'The maximum number of skills to return. Fewer may be returned even when more remain.'
           c.flag 'creator_ids', desc: 'Only return skills created by these users. Accepts U or W user IDs.'
@@ -17,6 +17,7 @@ module Slack
           c.flag 'auto_enabled_status', desc: 'Filter by org deployment, independently of publication.'
           c.flag 'sort', desc: 'Sort across the inventory. Name uses case-insensitive ordering. Unedited skills use their creation date for date_updated sorting.'
           c.flag 'sort_dir', desc: 'Sort direction; file ID breaks ties.'
+          c.flag 'custom_category_id', desc: "Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category."
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.admin_slackbot_skills_list(options))
           end

@@ -23,6 +23,8 @@ module Slack
           #   Max 200 characters. May contain {skill}, which becomes the skill mention.
           # @option options [array] :mcp_servers
           #   Apps the skill needs, capped at the caller's MCP server limit. Declaring an app doesn't grant access to it.
+          # @option options [string] :custom_category_id
+          #   An existing custom category ID from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.
           # @see https://api.slack.com/methods/slackbot.skills.create
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/slackbot.skills/slackbot.skills.create.json
           def slackbot_skills_create(options = {})
@@ -60,11 +62,15 @@ module Slack
           # @option options [enum] :filter
           #   library: skills enabled for the caller, including auto-enabled skills and skills from skill sets. owned: skills the caller created. catalog: the organization's official skills.
           # @option options [string] :category
-          #   Only return skills in this category.
+          #   Only return skills in this built-in category. Cannot be combined with custom_category_id.
           # @option options [string] :cursor
           #   Paginate through collections of data by setting the cursor parameter to a next_cursor attribute returned by a previous request's response_metadata. Must be used with the same filter and category.
           # @option options [integer] :limit
           #   The maximum number of skills to return. Fewer may be returned even when more remain.
+          # @option options [string] :custom_category_id
+          #   Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.
+          # @option options [string] :app_id
+          #   Encoded ID of an agent app. Returns only the skills the caller turned on for that agent, instead of the caller's own library. filter must be library (the default). A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass app_id.
           # @see https://api.slack.com/methods/slackbot.skills.list
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/slackbot.skills/slackbot.skills.list.json
           def slackbot_skills_list(options = {})
@@ -94,6 +100,8 @@ module Slack
           #   Max 200 characters. May contain {skill}. Send an empty string to clear.
           # @option options [array] :mcp_servers
           #   Apps the skill needs. Replaces the whole list; send [] to clear.
+          # @option options [string] :custom_category_id
+          #   An existing custom category ID from the caller's organization. Replaces the current category. Requires custom categories to be enabled for the caller. Cannot be combined with category; omit both fields to leave the category unchanged.
           # @see https://api.slack.com/methods/slackbot.skills.update
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/slackbot.skills/slackbot.skills.update.json
           def slackbot_skills_update(options = {})

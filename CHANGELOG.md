@@ -2,6 +2,13 @@
 
 * [#620](https://github.com/slack-ruby/slack-ruby-client/pull/620): Fix Hashie 6 logging key conflict warnings for `Slack::Messages::Message`, require Hashie 3.5.6 or newer - [@thomasklemm](https://github.com/thomasklemm).
 * [#621](https://github.com/slack-ruby/slack-ruby-client/pull/621): Remove Tidelift, report vulnerabilities privately on GitHub - [@dblock](https://github.com/dblock).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add apps.user.connection.bulkUpdate and apps.user.connection.requestAuth methods - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Extend agents.conversations.setView with file_id, list_id, and pr_url arguments for uploaded HTML, list, and pull request views - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Support keyed diff views and identify canvas and list views by their resource IDs in agents.conversations.setView - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add custom_category_id, mutually exclusive with category, to admin.slackbot.skills.list and slackbot.skills.create, list, and update - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add app_id to slackbot.skills.list and slackbot.skills.library.add and remove for agent-specific skill libraries - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Support local_folder bookmarks and add include_folders to bookmarks.list - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add view_id to slackLists.items.list for view-filtered, ordered pagination, incompatible with archived - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
 * Your contribution here.
 
 ### 3.4.0 (2026/11/24)
