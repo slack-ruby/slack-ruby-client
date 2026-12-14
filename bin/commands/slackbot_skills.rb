@@ -16,6 +16,7 @@ module Slack
           c.flag 'category', desc: 'One of the skill categories.'
           c.flag 'example_prompt', desc: 'Max 200 characters. May contain {skill}, which becomes the skill mention.'
           c.flag 'mcp_servers', desc: "Apps the skill needs, capped at the caller's MCP server limit. Declaring an app doesn't grant access to it."
+          c.flag 'custom_category_id', desc: "An existing custom category ID from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category."
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.slackbot_skills_create(options))
           end
@@ -43,9 +44,11 @@ module Slack
         g.long_desc %( Lists Slackbot skills from the caller's point of view. Instructions are not included. )
         g.command 'list' do |c|
           c.flag 'filter', desc: "library: skills enabled for the caller, including auto-enabled skills and skills from skill sets. owned: skills the caller created. catalog: the organization's official skills."
-          c.flag 'category', desc: 'Only return skills in this category.'
+          c.flag 'category', desc: 'Only return skills in this built-in category. Cannot be combined with custom_category_id.'
           c.flag 'cursor', desc: "Paginate through collections of data by setting the cursor parameter to a next_cursor attribute returned by a previous request's response_metadata. Must be used with the same filter and category."
           c.flag 'limit', desc: 'The maximum number of skills to return. Fewer may be returned even when more remain.'
+          c.flag 'custom_category_id', desc: "Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category."
+          c.flag 'app_id', desc: "Encoded ID of an agent app. Returns only the skills the caller turned on for that agent, instead of the caller's own library. filter must be library (the default). A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass app_id."
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.slackbot_skills_list(options))
           end
@@ -61,6 +64,7 @@ module Slack
           c.flag 'category', desc: 'One of the skill categories. Send an empty string to clear.'
           c.flag 'example_prompt', desc: 'Max 200 characters. May contain {skill}. Send an empty string to clear.'
           c.flag 'mcp_servers', desc: 'Apps the skill needs. Replaces the whole list; send [] to clear.'
+          c.flag 'custom_category_id', desc: "An existing custom category ID from the caller's organization. Replaces the current category. Requires custom categories to be enabled for the caller. Cannot be combined with category; omit both fields to leave the category unchanged."
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.slackbot_skills_update(options))
           end

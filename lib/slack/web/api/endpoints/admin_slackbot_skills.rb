@@ -10,7 +10,7 @@ module Slack
           # Lists metadata for skills owned by the organization, including invite-only skills.
           #
           # @option options [enum] :category
-          #   Only return skills in this category.
+          #   Only return skills in this built-in category. Cannot be combined with custom_category_id.
           # @option options [string] :cursor
           #   Continuation from the previous page. Keep all filters and sorting unchanged. Pages can be empty while a continuation remains; continue until next_cursor is empty. Changes during traversal may move results; pagination is not a snapshot.
           # @option options [integer] :limit
@@ -25,6 +25,8 @@ module Slack
           #   Sort across the inventory. Name uses case-insensitive ordering. Unedited skills use their creation date for date_updated sorting.
           # @option options [enum] :sort_dir
           #   Sort direction; file ID breaks ties.
+          # @option options [string] :custom_category_id
+          #   Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.
           # @see https://api.slack.com/methods/admin.slackbot.skills.list
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/admin.slackbot.skills/admin.slackbot.skills.list.json
           def admin_slackbot_skills_list(options = {})
