@@ -6,6 +6,40 @@ module Slack
     class App
       desc 'Apps methods.'
       command 'apps' do |g|
+        g.desc 'Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected.'
+        g.long_desc %( Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected. )
+        g.command 'connectManager' do |c|
+          c.flag 'app_id', desc: 'The ID of the app to connect to the calling manager app.'
+          c.action do |_global_options, options, _args|
+            puts JSON.dump(@client.apps_connectManager(options))
+          end
+        end
+
+        g.desc "Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control."
+        g.long_desc %( Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control. )
+        g.command 'disconnectManager' do |c|
+          c.flag 'app_id', desc: 'The ID of the managed app to disconnect from its manager.'
+          c.action do |_global_options, options, _args|
+            puts JSON.dump(@client.apps_disconnectManager(options))
+          end
+        end
+
+        g.desc 'Install a managed app on behalf of a manager app'
+        g.long_desc %( Install a managed app on behalf of a manager app )
+        g.command 'managedInstall' do |c|
+          c.flag 'app_id', desc: ''
+          c.flag 'team_id', desc: 'When called with an org token, one can specify a single workspace within that org to create a grant on, or provide the enterprise ID to grant to all workspaces. Mutually exclusive with team_ids. This field will be ignored if the API call is sent using a workspace-level token.'
+          c.flag 'team_ids', desc: 'When called with an org token, the workspaces within that org to create grants on. Workspace IDs only: unlike team_id, an enterprise ID is rejected, so this argument can never fan the install out to the whole org and never marks the app for future workspaces. Mutually exclusive with team_id. Ignored if the API call is sent using a workspace-level token.'
+          c.flag 'exclude_future_workspaces', desc: 'Only applies when the install grants the app to every workspace in the org (an org token with no team_id, or the enterprise ID passed as team_id). By default such an install also marks the app to be granted automatically on workspaces created later. Set to true to grant only the workspaces that exist now, leaving later ones to a subsequent apps.managedInstall call. Ignored when team_id names a single workspace or when team_ids is used, neither of which grants future workspaces.'
+          c.flag 'bot_scopes', desc: "List of bot scopes to request for the managed app. Must be a subset of the app's configured bot scopes. Defaults to all configured bot scopes if omitted."
+          c.flag 'user_scopes', desc: "List of user scopes to request for the managed app, for a user token issued to the calling user. Must be a subset of the app's configured user scopes. Defaults to all configured user scopes if omitted. Only for manager apps enabled for user scopes, and only with a user token: rejected with user_scopes_not_allowed_for_bot_token on a bot token."
+          c.flag 'request_approval', desc: 'Set to true to file an admin approval request for the calling user when the install would return app_approval_request_eligible; returns app_approval_request_pending with request_id instead. Scope and app errors are checked first. User tokens only.'
+          c.flag 'approval_request_reason', desc: 'Reason shown to admins on the request filed by request_approval. Plain text: < and > are rejected. Defaults to one naming the manager app and the user.'
+          c.action do |_global_options, options, _args|
+            puts JSON.dump(@client.apps_managedInstall(options))
+          end
+        end
+
         g.desc 'Uninstalls your app from a workspace.'
         g.long_desc %( Uninstalls your app from a workspace. )
         g.command 'uninstall' do |c|

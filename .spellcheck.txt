@@ -44,6 +44,7 @@ completeShortTokenRotation
 completeUploadExternal
 Config
 config
+connectManager
 corsonknowles
 coverallsapp
 cpu
@@ -51,6 +52,7 @@ csv
 DateTime
 dblock
 Dependabot
+disconnectManager
 Doubrovkine
 drbrain
 duffn
@@ -115,6 +117,7 @@ localhost
 lt
 macOS
 mailto
+managedInstall
 managedPermissions
 manuelmeurer
 marfoldi
@@ -186,6 +189,7 @@ samdoiron
 schemas
 schinery
 setInactive
+setView
 seuros
 simplecov
 slackbot

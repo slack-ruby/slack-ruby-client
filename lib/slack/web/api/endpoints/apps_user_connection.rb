@@ -7,10 +7,39 @@ module Slack
       module Endpoints
         module AppsUserConnection
           #
+          # Updates the connection status between an app and many users in one call, for backfilling an existing user base.
+          #
+          # @option options [array] :connected_user_ids
+          #   IDs of users connected to the app. One of connected_user_ids or disconnected_user_ids is required; combined they may not exceed 1000.
+          # @option options [array] :disconnected_user_ids
+          #   IDs of users not connected to the app. One of connected_user_ids or disconnected_user_ids is required; combined they may not exceed 1000.
+          # @see https://api.slack.com/methods/apps.user.connection.bulkUpdate
+          # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/apps.user.connection/apps.user.connection.bulkUpdate.json
+          def apps_user_connection_bulkUpdate(options = {})
+            post('apps.user.connection.bulkUpdate', options)
+          end
+
+          #
+          # Opens or updates a standardized authentication modal for the calling app. Pass trigger_id to open a modal, or user_id to update the one already open for that user.
+          #
+          # @option options [string] :trigger_id
+          #   The trigger_id from the user_connection event. Opens a new modal. When primary_provider has an auth_url, Slack may open it for the user immediately instead.
+          # @option options [string] :user_id
+          #   The user whose auth modal to update. Required when trigger_id is omitted, and ignored when it is present.
+          # @option options [object] :primary_provider
+          #   The connection to render. Its icon_url defaults to the app's own avatar when omitted.
+          # @see https://api.slack.com/methods/apps.user.connection.requestAuth
+          # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/apps.user.connection/apps.user.connection.requestAuth.json
+          def apps_user_connection_requestAuth(options = {})
+            raise ArgumentError, 'Required arguments :primary_provider missing' if options[:primary_provider].nil?
+            post('apps.user.connection.requestAuth', options)
+          end
+
+          #
           # Updates the connection status between a user and an app.
           #
           # @option options [string] :user_id
-          #   The ID of the user for the status update.
+          #   The ID of the user whose connection status is being updated.
           # @option options [enum] :status
           #   The status that should be set for the user.
           # @see https://api.slack.com/methods/apps.user.connection.update

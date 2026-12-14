@@ -7,12 +7,16 @@ module Slack
       module Endpoints
         module AppsManagedPermissions
           #
-          # Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
+          # Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
           #
           # @option options [Object] :app_id
           #   Encoded ID of the managed app to configure.
           # @option options [enum] :permissions
-          #   Who can interact with the app. Use everyone to allow all members, or app_owner to restrict access to the app's owner.
+          #   Who can interact with the app. Use everyone to allow all members, app_owner to restrict access to the app's owner, or specific_users to allow only the members and user groups you list in user_ids and usergroup_ids.
+          # @option options [array] :user_ids
+          #   The members who may interact with the app. With specific_users, pass user_ids, usergroup_ids, or both; neither is allowed with any other value. The lists don't include the app's owner unless you list them. user_ids and usergroup_ids together may hold at most 200 entries.
+          # @option options [array] :usergroup_ids
+          #   The user groups whose members may interact with the app. Each must be an org-level or IdP-synced user group in the app's organization. Allowed only with specific_users, alongside or instead of user_ids, and only in Enterprise orgs.
           # @see https://api.slack.com/methods/apps.managed.permissions.set
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/apps.managed.permissions/apps.managed.permissions.set.json
           def apps_managed_permissions_set(options = {})
