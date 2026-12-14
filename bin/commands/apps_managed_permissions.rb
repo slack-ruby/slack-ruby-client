@@ -6,11 +6,13 @@ module Slack
     class App
       desc 'AppsManagedPermissions methods.'
       command 'apps_managed_permissions' do |g|
-        g.desc "Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions."
-        g.long_desc %( Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions. )
+        g.desc "Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions."
+        g.long_desc %( Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions. )
         g.command 'set' do |c|
           c.flag 'app_id', desc: 'Encoded ID of the managed app to configure.'
-          c.flag 'permissions', desc: "Who can interact with the app. Use everyone to allow all members, or app_owner to restrict access to the app's owner."
+          c.flag 'permissions', desc: "Who can interact with the app. Use everyone to allow all members, app_owner to restrict access to the app's owner, or specific_users to allow only the members and user groups you list in user_ids and usergroup_ids."
+          c.flag 'user_ids', desc: "The members who may interact with the app. With specific_users, pass user_ids, usergroup_ids, or both; neither is allowed with any other value. The lists don't include the app's owner unless you list them. user_ids and usergroup_ids together may hold at most 200 entries."
+          c.flag 'usergroup_ids', desc: "The user groups whose members may interact with the app. Each must be an org-level or IdP-synced user group in the app's organization. Allowed only with specific_users, alongside or instead of user_ids, and only in Enterprise orgs."
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.apps_managed_permissions_set(options))
           end

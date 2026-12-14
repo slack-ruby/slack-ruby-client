@@ -7,6 +7,55 @@ module Slack
       module Endpoints
         module Apps
           #
+          # Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected.
+          #
+          # @option options [string] :app_id
+          #   The ID of the app to connect to the calling manager app.
+          # @see https://api.slack.com/methods/apps.connectManager
+          # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/apps/apps.connectManager.json
+          def apps_connectManager(options = {})
+            raise ArgumentError, 'Required arguments :app_id missing' if options[:app_id].nil?
+            post('apps.connectManager', options)
+          end
+
+          #
+          # Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control.
+          #
+          # @option options [string] :app_id
+          #   The ID of the managed app to disconnect from its manager.
+          # @see https://api.slack.com/methods/apps.disconnectManager
+          # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/apps/apps.disconnectManager.json
+          def apps_disconnectManager(options = {})
+            raise ArgumentError, 'Required arguments :app_id missing' if options[:app_id].nil?
+            post('apps.disconnectManager', options)
+          end
+
+          #
+          # Install a managed app on behalf of a manager app
+          #
+          # @option options [string] :app_id
+          # @option options [string] :team_id
+          #   When called with an org token, one can specify a single workspace within that org to create a grant on, or provide the enterprise ID to grant to all workspaces. Mutually exclusive with team_ids. This field will be ignored if the API call is sent using a workspace-level token.
+          # @option options [array] :team_ids
+          #   When called with an org token, the workspaces within that org to create grants on. Workspace IDs only: unlike team_id, an enterprise ID is rejected, so this argument can never fan the install out to the whole org and never marks the app for future workspaces. Mutually exclusive with team_id. Ignored if the API call is sent using a workspace-level token.
+          # @option options [boolean] :exclude_future_workspaces
+          #   Only applies when the install grants the app to every workspace in the org (an org token with no team_id, or the enterprise ID passed as team_id). By default such an install also marks the app to be granted automatically on workspaces created later. Set to true to grant only the workspaces that exist now, leaving later ones to a subsequent apps.managedInstall call. Ignored when team_id names a single workspace or when team_ids is used, neither of which grants future workspaces.
+          # @option options [array] :bot_scopes
+          #   List of bot scopes to request for the managed app. Must be a subset of the app's configured bot scopes. Defaults to all configured bot scopes if omitted.
+          # @option options [array] :user_scopes
+          #   List of user scopes to request for the managed app, for a user token issued to the calling user. Must be a subset of the app's configured user scopes. Defaults to all configured user scopes if omitted. Only for manager apps enabled for user scopes, and only with a user token: rejected with user_scopes_not_allowed_for_bot_token on a bot token.
+          # @option options [boolean] :request_approval
+          #   Set to true to file an admin approval request for the calling user when the install would return app_approval_request_eligible; returns app_approval_request_pending with request_id instead. Scope and app errors are checked first. User tokens only.
+          # @option options [string] :approval_request_reason
+          #   Reason shown to admins on the request filed by request_approval. Plain text: < and > are rejected. Defaults to one naming the manager app and the user.
+          # @see https://api.slack.com/methods/apps.managedInstall
+          # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/apps/apps.managedInstall.json
+          def apps_managedInstall(options = {})
+            raise ArgumentError, 'Required arguments :app_id missing' if options[:app_id].nil?
+            post('apps.managedInstall', options)
+          end
+
+          #
           # Uninstalls your app from a workspace.
           #
           # @option options [string] :client_id

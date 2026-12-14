@@ -2,6 +2,12 @@
 
 * [#620](https://github.com/slack-ruby/slack-ruby-client/pull/620): Fix Hashie 6 logging key conflict warnings for `Slack::Messages::Message`, require Hashie 3.5.6 or newer - [@thomasklemm](https://github.com/thomasklemm).
 * [#621](https://github.com/slack-ruby/slack-ruby-client/pull/621): Remove Tidelift, report vulnerabilities privately on GitHub - [@dblock](https://github.com/dblock).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add apps.connectManager, apps.disconnectManager, and apps.managedInstall methods - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add file_id, list_id, and pr_url arguments and support list, pull request, and keyed diff views in agents.conversations.setView - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Update agents.conversations.setView to ignore view_key for canvas views and require exactly one of content or file_id for HTML views - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add specific_users permissions with user_ids and usergroup_ids to apps.managed.permissions.set - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add generate_app_token to apps.manifest.create with a Socket Mode requirement - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add a custom_category_id filter mutually exclusive with category to admin.slackbot.skills.list - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
 * Your contribution here.
 
 ### 3.4.0 (2026/11/24)

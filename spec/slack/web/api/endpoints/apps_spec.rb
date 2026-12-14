@@ -5,6 +5,21 @@ require 'spec_helper'
 
 RSpec.describe Slack::Web::Api::Endpoints::Apps do
   let(:client) { Slack::Web::Client.new }
+  context 'apps_connectManager' do
+    it 'requires app_id' do
+      expect { client.apps_connectManager }.to raise_error ArgumentError, /Required arguments :app_id missing/
+    end
+  end
+  context 'apps_disconnectManager' do
+    it 'requires app_id' do
+      expect { client.apps_disconnectManager }.to raise_error ArgumentError, /Required arguments :app_id missing/
+    end
+  end
+  context 'apps_managedInstall' do
+    it 'requires app_id' do
+      expect { client.apps_managedInstall }.to raise_error ArgumentError, /Required arguments :app_id missing/
+    end
+  end
   context 'apps_uninstall' do
     it 'requires client_id' do
       expect { client.apps_uninstall(client_secret: %q[f25b5ceaf8a3c2a2c4f52bb4f0b0499e]) }.to raise_error ArgumentError, /Required arguments :client_id missing/
