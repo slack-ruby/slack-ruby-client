@@ -64,11 +64,13 @@ jobs:
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
       - name: Build changelog entries
+        env:
+          RESPONSE_FILE: ${{ steps.ai.outputs.response-file }}
         id: entries
         run: |
           entries=""
           if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then
-            response_file="${{ steps.ai.outputs.response-file }}"
+            response_file="$RESPONSE_FILE"
             echo "AI changelog response:"
             cat "$response_file" || true
             # Copilot CLI's response file may include narration/thinking lines
