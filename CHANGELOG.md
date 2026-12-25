@@ -1,4 +1,4 @@
-### 3.5.0 (Next)
+### 3.5.0 (2026/12/25)
 
 * [#620](https://github.com/slack-ruby/slack-ruby-client/pull/620): Fix Hashie 6 logging key conflict warnings for `Slack::Messages::Message`, require Hashie 3.5.6 or newer - [@thomasklemm](https://github.com/thomasklemm).
 * [#621](https://github.com/slack-ruby/slack-ruby-client/pull/621): Remove Tidelift, report vulnerabilities privately on GitHub - [@dblock](https://github.com/dblock).
@@ -10,7 +10,6 @@
 * [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add specific_users permissions with user_ids and usergroup_ids to apps.managed.permissions.set - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
 * [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add generate_app_token to apps.manifest.create with a Socket Mode requirement - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
 * [#622](https://github.com/slack-ruby/slack-ruby-client/pull/622): Add a custom_category_id filter mutually exclusive with category to admin.slackbot.skills.list - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
-* Your contribution here.
 
 ### 3.4.0 (2026/11/24)
 
