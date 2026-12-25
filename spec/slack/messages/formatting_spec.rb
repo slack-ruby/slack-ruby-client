@@ -169,6 +169,14 @@ describe Slack::Messages::Formatting do
       expect(formatting.markdown(msg)).to eq msg
     end
 
+    it 'formats italics inside a list item' do
+      expect(formatting.markdown('* Article *un*')).to eq '* Article _un_'
+    end
+
+    it "doesn't treat asterisks surrounded by spaces as text formatting" do
+      expect(formatting.markdown('2 * 3 * 4 = 24')).to eq '2 * 3 * 4 = 24'
+    end
+
     it "doesn't format other markdown" do
       expect(formatting.markdown('## A heading\n_Italics_\n`code`')).to eq '## A heading\n_Italics_\n`code`'
     end
@@ -192,7 +200,7 @@ describe Slack::Messages::Formatting do
 
         def self.markdown(text)
           text
-            .gsub(/(?<!\*)\*([^*\n]+)\*(?!\*)/, '_\1_')
+            .gsub(/(?<!\*)\*(?![\s*])([^*\n]+)(?<!\s)\*(?!\*)/, '_\1_')
             .gsub(/\*\*\*(.*?)\*\*\*/, '*_\1_*')
             .gsub(/\*\*(.*?)\*\*/, '*\1*')
             .gsub(/~~(.*?)~~/, '~\1~')
