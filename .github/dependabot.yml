@@ -1,6 +1,17 @@
 version: 2
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: "weekly"
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "dependencies"
+  # ruby-gem-release is also the release workflow, update both in one pull request
+  - package-ecosystem: "bundler"
+    directory: "/"
+    patterns: ["ruby-gem-release"]
+    allow:
+      - dependency-name: "ruby-gem-release"
+    multi-ecosystem-group: "dependencies"

@@ -1,5 +1,6 @@
 ### 3.5.1 (Next)
 
+* [#629](https://github.com/slack-ruby/slack-ruby-client/pull/629): Upgrade ruby-gem-release to 0.10.0 to match the release workflow and publish the changelog section as GitHub Release notes, and have Dependabot update both together - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 3.5.0 (2026/12/25)
