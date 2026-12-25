@@ -76,7 +76,7 @@ module Slack
 
           if text.include?('*')
             text = text
-                   .gsub(/(?<!\*)\*([^*\n]+)\*(?!\*)/, '_\1_') # italic
+                   .gsub(/(?<!\*)\*(?![\s*])([^*\n]+)(?<!\s)\*(?!\*)/, '_\1_') # italic
                    .gsub(/\*\*\*(.*?)\*\*\*/, '*_\1_*') # bold & italic
                    .gsub(/\*\*(.*?)\*\*/, '*\1*') # bold
           end
