@@ -2,6 +2,5 @@
 
 danger.import_dangerfile(gem: 'danger-pr-comment')
 
-# Allow this pull request to correct released changelog entries.
-changelog.check!(unreleased_heading: nil)
+changelog.check!
 toc.check!
