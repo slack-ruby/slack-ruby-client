@@ -49,6 +49,15 @@ describe Slack::Messages::Formatting do
       )
     end
 
+    it 'unescapes a date to its fallback text' do
+      date = formatting.date(Time.at(1392734382), format: '{date_short}', link: 'https://example.com/', text: 'Feb 18, 2014')
+      expect(formatting.unescape("Due #{date}")).to eq 'Due Feb 18, 2014'
+    end
+
+    it 'unescapes a user group to its name' do
+      expect(formatting.unescape('Hello <!subteam^S1|group>')).to eq 'Hello @group'
+    end
+
     it 'can handle a lone &gt;' do
       expect(formatting.unescape('Hello <@U123|bob> &gt; file.txt')).to eq 'Hello @bob > file.txt'
     end

@@ -88,10 +88,11 @@ module Slack
         private
 
         def unescape_reference(match)
-          rhs = match[:dt].split('|', 2).last
+          dt = match[:dt]
+          rhs = dt.split('|', 2).last
           case match[:sign]
           when '@', '!'
-            "@#{rhs}"
+            dt.start_with?('date^') ? rhs : "@#{rhs}"
           when '#'
             "##{rhs}"
           else
