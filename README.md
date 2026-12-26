@@ -352,6 +352,17 @@ end
 all_members # many thousands of team members retrieved 10 at a time
 ```
 
+Pass a `cursor` to start from a given page instead of the first one, for example to resume where an earlier run stopped.
+
+```ruby
+client.users_list(limit: 10, cursor: saved_cursor) do |response|
+  process(response.members)
+  saved_cursor = response.response_metadata.next_cursor
+end
+```
+
+The value of `next_cursor` is blank after the last page, when there is nothing left to resume.
+
 #### Character Encoding
 
 Note that Slack expects `text` to be UTF-8 encoded. If your messages appear with text such as `BAD+11` in Slack, check `text.encoding` and `.encode(Encoding::UTF_8)` your messages before sending them to Slack.
