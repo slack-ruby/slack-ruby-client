@@ -86,6 +86,23 @@ RSpec.describe Slack::Web::Api::Pagination::Cursor do
     end
   end
 
+  context 'with an initial cursor' do
+    let(:cursor) { described_class.new(client, 'users_list', cursor: 'saved') }
+
+    it 'starts with the given cursor' do
+      expect(client).to(
+        receive(:users_list)
+          .with({ limit: 100, cursor: 'saved' })
+          .ordered
+          .and_return(Slack::Messages::Message.new(response_metadata: { next_cursor: 'next' }))
+      )
+      expect(client).to(
+        receive(:users_list).with({ limit: 100, cursor: 'next' }).ordered.and_return(Slack::Messages::Message.new)
+      )
+      cursor.to_a
+    end
+  end
+
   context 'with a custom sleep_interval' do
     let(:cursor) { described_class.new(client, 'users_list', sleep_interval: 3) }
 

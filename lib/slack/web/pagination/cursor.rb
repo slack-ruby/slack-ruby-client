@@ -17,7 +17,7 @@ module Slack
           end
 
           def each
-            next_cursor = nil
+            next_cursor = params[:cursor]
             retry_count = 0
             loop do
               query = { limit: client.default_page_size }.merge(params).merge(cursor: next_cursor)
