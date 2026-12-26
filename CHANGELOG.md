@@ -2,6 +2,7 @@
 
 * [#629](https://github.com/slack-ruby/slack-ruby-client/pull/629): Upgrade ruby-gem-release to 0.10.0 to match the release workflow and publish the changelog section as GitHub Release notes, and have Dependabot update both together - [@dblock](https://github.com/dblock).
 * [#630](https://github.com/slack-ruby/slack-ruby-client/pull/630): Remove `.ruby-version`, which made Dependabot fail to update ruby-gem-release - [@dblock](https://github.com/dblock).
+* [#631](https://github.com/slack-ruby/slack-ruby-client/pull/631): Fix a method called with a block, such as `users_list`, ignoring the given `cursor` and starting at the first page - [@vikashagarwal](https://github.com/vikashagarwal).
 * Your contribution here.
 
 ### 3.5.0 (2026/12/25)
