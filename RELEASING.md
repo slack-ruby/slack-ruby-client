@@ -2,7 +2,7 @@
 
 There are no hard rules about when to release slack-ruby-client. Release bug fixes frequently, features not so frequently, and breaking API changes rarely.
 
-Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) through a manually dispatched [Release workflow](.github/workflows/release.yml). Keep the `ruby-gem-release` gem in [Gemfile](Gemfile) and the reusable workflow in `release.yml` pinned to the same version. The workflow publishes through RubyGems Trusted Publishing, so no RubyGems API key or one-time password is needed. It only runs from `master` in `slack-ruby/slack-ruby-client`. The local Bundler `rake release`, `release:rubygem_push`, and `release:source_control_push` tasks are disabled.
+Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) through a manually dispatched [Release workflow](.github/workflows/release.yml). Keep the `ruby-gem-release` gem in [Gemfile](Gemfile) and the reusable workflow in `release.yml` pinned to the same version; Dependabot updates them together in one pull request. The workflow publishes through RubyGems Trusted Publishing, so no RubyGems API key or one-time password is needed. It only runs from `master` in `slack-ruby/slack-ruby-client`. The local Bundler `rake release`, `release:rubygem_push`, and `release:source_control_push` tasks are disabled.
 
 ## One-Time Setup
 
@@ -12,7 +12,7 @@ Before the first automated release, a maintainer must:
 2. At [slack-ruby-client's trusted publishers](https://rubygems.org/gems/slack-ruby-client/trusted_publishers), add a GitHub Actions publisher with repository owner `slack-ruby`, repository `slack-ruby-client`, workflow filename `release.yml`, environment `release`, and the separate workflow repository owner `dblock` and repository `ruby-gem-release`.
 3. Allow GitHub Actions to push release commits and `v*` tags to `master`. See the upstream [setup and permissions guidance](https://github.com/dblock/ruby-gem-release/blob/master/RELEASING.md#one-time-setup).
 
-Verify the setup without publishing with a [dry run](https://github.com/dblock/ruby-gem-release/blob/master/docs/actions/release.md#dry-run), which never edits files, builds, pushes, or publishes:
+Verify the setup without publishing with a [dry run](https://github.com/dblock/ruby-gem-release/blob/master/docs/actions/release.md#dry-run). It checks the prerequisites, then prepares, tests and builds the release, without pushing or publishing anything. A dry run fails if the changelog has no notes to release.
 
 ```bash
 gh workflow run release.yml --repo slack-ruby/slack-ruby-client --ref master -f dry-run=true

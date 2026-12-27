@@ -191,6 +191,7 @@ schinery
 setInactive
 setView
 seuros
+SHAs
 simplecov
 slackbot
 SlackError

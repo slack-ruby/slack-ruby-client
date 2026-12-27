@@ -16,8 +16,8 @@ module SlackRubyClientRelease
     )
     readme = RubyGemRelease::Markdown::Section.new(path: 'README.md', heading: '## Stable Release')
     workflow.before(:validate) { |_ctx| readme.validate! }
-    workflow.after(:prepare_release) { |ctx| readme.replace!(stable(ctx.release.version)) }
-    workflow.after(:prepare_next) { |ctx| readme.replace!(development(ctx.release.version)) }
+    workflow.after(:prepare) { |ctx| readme.replace!(stable(ctx.release.version)) }
+    workflow.after(:next) { |ctx| readme.replace!(development(ctx.release.version)) }
     workflow
   end
 
