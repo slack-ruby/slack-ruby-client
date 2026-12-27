@@ -1,5 +1,8 @@
 ### 3.5.2 (Next)
 
+* [#634](https://github.com/slack-ruby/slack-ruby-client/pull/634): Pin GitHub Actions to commit SHAs - [@dblock](https://github.com/dblock).
+* [#634](https://github.com/slack-ruby/slack-ruby-client/pull/634): Update danger-pr-comment to 0.4.0 - [@dblock](https://github.com/dblock).
+* [#634](https://github.com/slack-ruby/slack-ruby-client/pull/634): Upgrade ruby-gem-release to 0.12.0 - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 3.5.1 (2026/12/26)

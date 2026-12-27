@@ -11,14 +11,14 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
           fetch-depth: 0
       - name: Config git to rebase
         run: git config --global pull.rebase true
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: "3.2"
           bundler-cache: true
@@ -47,14 +47,14 @@ jobs:
           git diff | head -c 20000 | sed 's/^/      /' > /tmp/diff.txt
       - name: Set up Node
         if: steps.changes.outputs.changed == 'true'
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       - name: Install Copilot CLI
         if: steps.changes.outputs.changed == 'true'
         run: npm install -g @github/copilot
       - name: Generate changelog entries with AI
         if: steps.changes.outputs.changed == 'true'
         id: ai
-        uses: actions/ai-inference@v3
+        uses: actions/ai-inference@2c43c91ae16266ca159d311430343c67a5ffa222 # v3
         with:
           prompt-file: ./.github/prompts/changelog-entries.prompt.yml
           model: ''
@@ -98,7 +98,7 @@ jobs:
       - name: GitHub App token
         if: ${{ github.repository == 'slack-ruby/slack-ruby-client' }}
         id: github_app_token
-        uses: tibdex/github-app-token@v2.1.0
+        uses: tibdex/github-app-token@3beb63f4bd073e61482598c45c71c1019b59b73a # v2.1.0
         with:
           app_id: ${{ secrets.CI_APP_ID }}
           private_key: ${{ secrets.CI_APP_PRIVATE_KEY }}
@@ -106,7 +106,7 @@ jobs:
           installation_retrieval_payload: 36985419
       - name: Create pull request
         id: cpr
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ steps.github_app_token.outputs.token || secrets.GITHUB_TOKEN }}
           commit-message: |
