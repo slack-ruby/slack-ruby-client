@@ -28,8 +28,8 @@ module Slack
           end
         end
 
-        g.desc 'Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations.'
-        g.long_desc %( Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations. )
+        g.desc 'Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.'
+        g.long_desc %( Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access. )
         g.command 'addUsers' do |c|
           c.flag 'id', desc: 'ID of the usergroup to add users to.'
           c.flag 'users', desc: 'The encoded user IDs to add to the usergroup, provided as a JSON array or a comma-separated string.'
@@ -38,13 +38,13 @@ module Slack
           end
         end
 
-        g.desc 'Create a new organizational usergroup. This method is only available to Enterprise Grid organizations.'
-        g.long_desc %( Create a new organizational usergroup. This method is only available to Enterprise Grid organizations. )
+        g.desc 'Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.'
+        g.long_desc %( Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access. )
         g.command 'create' do |c|
           c.flag 'name', desc: 'Unique name for the usergroup.'
           c.flag 'handle', desc: 'Optional handle used to mention the usergroup in channel, must be unique.'
           c.flag 'purpose', desc: 'Optional purpose that describes what the usergroup is about.'
-          c.flag 'is_visible', desc: 'Configure whether or not this usergroup should be visible in the client.'
+          c.flag 'is_visible', desc: 'Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so false is rejected with restricted_action.'
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.admin_usergroups_create(options))
           end
@@ -90,8 +90,8 @@ module Slack
           end
         end
 
-        g.desc 'Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations.'
-        g.long_desc %( Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations. )
+        g.desc 'Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.'
+        g.long_desc %( Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access. )
         g.command 'removeUsers' do |c|
           c.flag 'id', desc: 'ID of the usergroup to remove users from.'
           c.flag 'users', desc: 'The encoded user IDs to remove from the usergroup, provided as a JSON array or a comma-separated string.'
@@ -107,14 +107,14 @@ module Slack
           c.flag 'name', desc: 'The name of the group.'
           c.flag 'handle', desc: 'The handle used for mentioning the group in a channel, must be unique.'
           c.flag 'description', desc: "The usergroup's purpose or description."
-          c.flag 'is_visible', desc: 'Configure whether or not this usergroup should be visible in the client.'
+          c.flag 'is_visible', desc: 'Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so false is rejected with restricted_action.'
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.admin_usergroups_update(options))
           end
         end
 
-        g.desc 'Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations.'
-        g.long_desc %( Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations. )
+        g.desc 'Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.'
+        g.long_desc %( Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access. )
         g.command 'uploadUsers' do |c|
           c.flag 'id', desc: 'ID of the usergroup to upload users to.'
           c.flag 'file', desc: 'Csv of users to upload in format member id, email.'

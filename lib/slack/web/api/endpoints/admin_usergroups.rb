@@ -41,7 +41,7 @@ module Slack
           end
 
           #
-          # Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations.
+          # Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
           #
           # @option options [string] :id
           #   ID of the usergroup to add users to.
@@ -57,7 +57,7 @@ module Slack
           end
 
           #
-          # Create a new organizational usergroup. This method is only available to Enterprise Grid organizations.
+          # Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
           #
           # @option options [string] :name
           #   Unique name for the usergroup.
@@ -66,7 +66,7 @@ module Slack
           # @option options [string] :purpose
           #   Optional purpose that describes what the usergroup is about.
           # @option options [boolean] :is_visible
-          #   Configure whether or not this usergroup should be visible in the client.
+          #   Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so false is rejected with restricted_action.
           # @see https://api.slack.com/methods/admin.usergroups.create
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/admin.usergroups/admin.usergroups.create.json
           def admin_usergroups_create(options = {})
@@ -133,7 +133,7 @@ module Slack
           end
 
           #
-          # Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations.
+          # Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
           #
           # @option options [string] :id
           #   ID of the usergroup to remove users from.
@@ -160,7 +160,7 @@ module Slack
           # @option options [string] :description
           #   The usergroup's purpose or description.
           # @option options [boolean] :is_visible
-          #   Configure whether or not this usergroup should be visible in the client.
+          #   Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so false is rejected with restricted_action.
           # @see https://api.slack.com/methods/admin.usergroups.update
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/admin.usergroups/admin.usergroups.update.json
           def admin_usergroups_update(options = {})
@@ -169,7 +169,7 @@ module Slack
           end
 
           #
-          # Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations.
+          # Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
           #
           # @option options [string] :id
           #   ID of the usergroup to upload users to.

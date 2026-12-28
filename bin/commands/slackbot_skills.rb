@@ -35,6 +35,7 @@ module Slack
         g.long_desc %( Returns one Slackbot skill, including its instructions. )
         g.command 'info' do |c|
           c.flag 'skill_id', desc: 'Skill to fetch: a canvas file ID or a builtin: reference.'
+          c.flag 'purpose', desc: 'Why the caller is reading the skill: run to follow its instructions now, reference to read it without running it. Omitted means unknown.'
           c.action do |_global_options, options, _args|
             puts JSON.dump(@client.slackbot_skills_info(options))
           end

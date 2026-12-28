@@ -58,9 +58,9 @@ module Slack
           # Provide custom flexpane behavior for Work Objects. Apps call this endpoint to send per-user flexpane metadata to the client.
           #
           # @option options [object] :metadata
-          #   URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID.
+          #   URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID. With a trigger_id from a Block Kit button that isn't on a work object, external_ref and url name the entity to present; when user_auth_required or error is set, they are the only fields required.
           # @option options [string] :trigger_id
-          #   A reference to the original user action that initiated the request.
+          #   A reference to the original user action that initiated the request. This can be the trigger_id of a click on a Block Kit button that isn't on a work object, from a message or a Block Kit tab in a channel. A successful call uses up such a trigger, so it can't then be passed to another method such as views.open. When the user must authenticate first, the client shows a Refresh link once they have, which sends the app a new entity_details_requested event with its own trigger_id.
           # @option options [boolean] :user_auth_required
           #   Set to true (or 1) to indicate that the user must authenticate to view full flexpane data.
           # @option options [string] :user_auth_url
