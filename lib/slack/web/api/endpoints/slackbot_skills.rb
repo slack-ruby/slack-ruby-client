@@ -49,6 +49,8 @@ module Slack
           #
           # @option options [string] :skill_id
           #   Skill to fetch: a canvas file ID or a builtin: reference.
+          # @option options [enum] :purpose
+          #   Why the caller is reading the skill: run to follow its instructions now, reference to read it without running it. Omitted means unknown.
           # @see https://api.slack.com/methods/slackbot.skills.info
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/slackbot.skills/slackbot.skills.info.json
           def slackbot_skills_info(options = {})

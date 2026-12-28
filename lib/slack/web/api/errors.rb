@@ -108,6 +108,7 @@ module Slack
         class CannotBookmarkRestrictedSharingEnabled < SlackError; end
         class CannotCompleteOthers < SlackError; end
         class CannotCompleteRecurring < SlackError; end
+        class CannotConvertDefaultOrgWideChannel < SlackError; end
         class CannotCreateChannel < SlackError; end
         class CannotCreateDialog < SlackError; end
         class CannotFetchVersions < SlackError; end
@@ -153,6 +154,8 @@ module Slack
         class CantKickFromGeneral < SlackError; end
         class CantKickSelf < SlackError; end
         class CantLeaveGeneral < SlackError; end
+        class CantLeavePermissionDenied < SlackError; end
+        class CantRemoveOrgSkillSet < SlackError; end
         class CantUpdateMessage < SlackError; end
         class CanvasContentFetchFailed < SlackError; end
         class CanvasContentUpdateFailed < SlackError; end
@@ -195,6 +198,7 @@ module Slack
         class ClientIdMismatch < SlackError; end
         class ClientIdTokenMismatch < SlackError; end
         class CodeAlreadyUsed < SlackError; end
+        class CodeExpired < SlackError; end
         class CollidingWithBuiltin < SlackError; end
         class ColumnIdNotProvided < SlackError; end
         class ColumnNotFound < SlackError; end
@@ -377,6 +381,7 @@ module Slack
         class FileTypeNotAllowed < SlackError; end
         class FileUnderReview < SlackError; end
         class FileUpdateFailed < SlackError; end
+        class FileUploadQuotaExceeded < SlackError; end
         class FileUploadSizeRestricted < SlackError; end
         class FileUploadsDisabled < SlackError; end
         class FileUploadsExceptImagesDisabled < SlackError; end
@@ -877,6 +882,7 @@ module Slack
         class SalesforceTaskNotEditable < SlackError; end
         class ScopesExceedAppConfig < SlackError; end
         class ScopesNotAllowedOnManagedApp < SlackError; end
+        class SeamlessAppScopesNotApproved < SlackError; end
         class SendOnBehalfNotAllowed < SlackError; end
         class SentRecently < SlackError; end
         class ServerAclEntitiesNotInScope < SlackError; end
@@ -943,7 +949,6 @@ module Slack
         class TitleNotEditable < SlackError; end
         class TitleRequired < SlackError; end
         class TodoNotFound < SlackError; end
-        class ToggleCheckFailed < SlackError; end
         class TokenAlreadyExchanged < SlackError; end
         class TokenExpired < SlackError; end
         class TokenNotFound < SlackError; end
@@ -988,6 +993,7 @@ module Slack
         class TriggerExpired < SlackError; end
         class TriggerNotFound < SlackError; end
         class TriggerTypeIdNotFound < SlackError; end
+        class TwoFactorRecoveryFrozen < SlackError; end
         class TwoFactorSetupRequired < SlackError; end
         class UnableToDelete < SlackError; end
         class UnableToFetchCustomEmojis < SlackError; end
@@ -1184,6 +1190,7 @@ module Slack
           'cannot_bookmark_restricted_sharing_enabled' => CannotBookmarkRestrictedSharingEnabled,
           'cannot_complete_others' => CannotCompleteOthers,
           'cannot_complete_recurring' => CannotCompleteRecurring,
+          'cannot_convert_default_org_wide_channel' => CannotConvertDefaultOrgWideChannel,
           'cannot_create_channel' => CannotCreateChannel,
           'cannot_create_dialog' => CannotCreateDialog,
           'cannot_fetch_versions' => CannotFetchVersions,
@@ -1229,6 +1236,8 @@ module Slack
           'cant_kick_from_general' => CantKickFromGeneral,
           'cant_kick_self' => CantKickSelf,
           'cant_leave_general' => CantLeaveGeneral,
+          'cant_leave_permission_denied' => CantLeavePermissionDenied,
+          'cant_remove_org_skill_set' => CantRemoveOrgSkillSet,
           'cant_update_message' => CantUpdateMessage,
           'canvas_content_fetch_failed' => CanvasContentFetchFailed,
           'canvas_content_update_failed' => CanvasContentUpdateFailed,
@@ -1271,6 +1280,7 @@ module Slack
           'client_id_mismatch' => ClientIdMismatch,
           'client_id_token_mismatch' => ClientIdTokenMismatch,
           'code_already_used' => CodeAlreadyUsed,
+          'code_expired' => CodeExpired,
           'colliding_with_builtin' => CollidingWithBuiltin,
           'column_id_not_provided' => ColumnIdNotProvided,
           'column_not_found' => ColumnNotFound,
@@ -1453,6 +1463,7 @@ module Slack
           'file_type_not_allowed' => FileTypeNotAllowed,
           'file_under_review' => FileUnderReview,
           'file_update_failed' => FileUpdateFailed,
+          'file_upload_quota_exceeded' => FileUploadQuotaExceeded,
           'file_upload_size_restricted' => FileUploadSizeRestricted,
           'file_uploads_disabled' => FileUploadsDisabled,
           'file_uploads_except_images_disabled' => FileUploadsExceptImagesDisabled,
@@ -1953,6 +1964,7 @@ module Slack
           'salesforce_task_not_editable' => SalesforceTaskNotEditable,
           'scopes_exceed_app_config' => ScopesExceedAppConfig,
           'scopes_not_allowed_on_managed_app' => ScopesNotAllowedOnManagedApp,
+          'seamless_app_scopes_not_approved' => SeamlessAppScopesNotApproved,
           'send_on_behalf_not_allowed' => SendOnBehalfNotAllowed,
           'sent_recently' => SentRecently,
           'server_acl_entities_not_in_scope' => ServerAclEntitiesNotInScope,
@@ -2019,7 +2031,6 @@ module Slack
           'title_not_editable' => TitleNotEditable,
           'title_required' => TitleRequired,
           'todo_not_found' => TodoNotFound,
-          'toggle_check_failed' => ToggleCheckFailed,
           'token_already_exchanged' => TokenAlreadyExchanged,
           'token_expired' => TokenExpired,
           'token_not_found' => TokenNotFound,
@@ -2064,6 +2075,7 @@ module Slack
           'trigger_expired' => TriggerExpired,
           'trigger_not_found' => TriggerNotFound,
           'trigger_type_id_not_found' => TriggerTypeIdNotFound,
+          'two_factor_recovery_frozen' => TwoFactorRecoveryFrozen,
           'two_factor_setup_required' => TwoFactorSetupRequired,
           'unable_to_delete' => UnableToDelete,
           'unable_to_fetch_custom_emojis' => UnableToFetchCustomEmojis,

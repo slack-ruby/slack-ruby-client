@@ -85,7 +85,7 @@ module Slack
           # @option options [boolean] :include_list
           #   Set to true to also return the parent list object, including its title, column schema, and total row count. Defaults to false to keep the response small.
           # @option options [string] :view_id
-          #   ID of a view on the list, from list_metadata.views. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and subtasks are left out, as they are from a view's count. Page with cursor as usual; a cursor from one view does not work for another or without view_id. Can't be combined with archived. Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated.
+          #   ID of a view on the list, from list_metadata.views. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and subtasks are left out, as they are from a view's count. A grouped view returns its items in group order and lists a record once for each group it is in, so the same item id can appear more than once. Page with cursor as usual; pages count those entries, not records, and a cursor from one view does not work for another or without view_id. Can't be combined with archived. Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated.
           # @see https://api.slack.com/methods/slackLists.items.list
           # @see https://github.com/slack-ruby/slack-api-ref/blob/master/methods/slackLists.items/slackLists.items.list.json
           def slackLists_items_list(options = {})

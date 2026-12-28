@@ -16,7 +16,7 @@ module Slack
           # @option options [string] :status
           #   Status of the specified bot user, e.g., 'is thinking...'. A two minute timeout applies, which will cause the status to be removed if no message has been sent.
           # @option options [array] :loading_messages
-          #   The list of messages to rotate through as a loading indicator. Maximum of 10 messages.
+          #   The list of messages to rotate through as a loading indicator. Maximum of 10 messages, each 1 to 50 characters long.
           # @option options [string] :icon_emoji
           #   Emoji to use as the icon for this message. Overrides icon_url.
           # @option options [string] :icon_url

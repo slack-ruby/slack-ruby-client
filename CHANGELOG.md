@@ -4,6 +4,14 @@
 * [#634](https://github.com/slack-ruby/slack-ruby-client/pull/634): Update danger-pr-comment to 0.4.0 - [@dblock](https://github.com/dblock).
 * [#634](https://github.com/slack-ruby/slack-ruby-client/pull/634): Upgrade ruby-gem-release to 0.12.0 - [@dblock](https://github.com/dblock).
 * [#633](https://github.com/slack-ruby/slack-ruby-client/pull/633): Fix `Slack::Messages::Formatting.unescape` adding `@` before the text of a date - [@vikashagarwal](https://github.com/vikashagarwal).
+* [#635](https://github.com/slack-ruby/slack-ruby-client/pull/635): Add an optional purpose argument (run or reference) to slackbot.skills.info - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#635](https://github.com/slack-ruby/slack-ruby-client/pull/635): Document how admin.analytics.channels.activity includes Slack Connect channels, skips ineligible channel IDs, and returns invalid_arguments when none belong to the token's organization or workspace - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#635](https://github.com/slack-ruby/slack-ruby-client/pull/635): Document Enterprise+ Admin API access for admin.usergroups.create, addUsers, removeUsers, and uploadUsers, and the rejection of is_visible: false on create and update - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#635](https://github.com/slack-ruby/slack-ruby-client/pull/635): Document the 1–50 character limit per loading message in assistant.threads.setStatus - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#635](https://github.com/slack-ruby/slack-ruby-client/pull/635): Document single-use Block Kit button triggers outside Work Objects and their metadata requirements in entity.presentDetails - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#635](https://github.com/slack-ruby/slack-ruby-client/pull/635): Document that slackLists.items.list paginates grouped views in group order, counting an item once per group it belongs to - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#635](https://github.com/slack-ruby/slack-ruby-client/pull/635): Add typed errors for cannot_convert_default_org_wide_channel, cant_leave_permission_denied, cant_remove_org_skill_set, code_expired, file_upload_quota_exceeded, seamless_app_scopes_not_approved, and two_factor_recovery_frozen - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
+* [#635](https://github.com/slack-ruby/slack-ruby-client/pull/635): Remove the typed error for toggle_check_failed - [@slack-ruby-ci-bot](https://github.com/apps/slack-ruby-ci-bot).
 * Your contribution here.
 
 ### 3.5.1 (2026/12/26)
