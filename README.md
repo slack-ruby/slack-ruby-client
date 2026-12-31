@@ -585,6 +585,8 @@ Slack::Messages::Formatting.unescape('<mailto:bob@example.com|Bob>')
   # => 'Bob'
 Slack::Messages::Formatting.unescape('Hello <@U123|bob>, say hi to <!everyone> in <#C1234|general>')
   # => 'Hello @bob, say hi to @everyone in #general'
+Slack::Messages::Formatting.unescape('Hello <!subteam^S01199KF2TS|@marketing>')
+  # => 'Hello @marketing'
 Slack::Messages::Formatting.unescape('Hello <@U123|bob> &gt; file.txt')
   # => 'Hello @bob > file.txt'
 Slack::Messages::Formatting.unescape('“hello”')

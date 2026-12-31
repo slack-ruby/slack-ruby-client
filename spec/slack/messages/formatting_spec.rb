@@ -58,6 +58,18 @@ describe Slack::Messages::Formatting do
       expect(formatting.unescape('Hello <!subteam^S1|group>')).to eq 'Hello @group'
     end
 
+    it 'does not double the @ of a user group handle' do
+      expect(formatting.unescape('Hello <!subteam^S1|@group>')).to eq 'Hello @group'
+    end
+
+    it 'unescapes a user group without a name to its ID' do
+      expect(formatting.unescape("Hello #{formatting.group_link('SAZ94GDB8')}")).to eq 'Hello @SAZ94GDB8'
+    end
+
+    it 'keeps an @ that belongs to the text of a user or date reference' do
+      expect(formatting.unescape('<@U1|@bob> <!date^1392734382^{date}|@ noon>')).to eq '@@bob @ noon'
+    end
+
     it 'can handle a lone &gt;' do
       expect(formatting.unescape('Hello <@U123|bob> &gt; file.txt')).to eq 'Hello @bob > file.txt'
     end
