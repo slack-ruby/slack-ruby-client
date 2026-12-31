@@ -31,7 +31,8 @@ module Slack
         # @see https://api.slack.com/reference/surfaces/formatting#date-formatting
         #
         def date(time, format: '{date_num} {time_secs}', link: nil, text: nil)
-          args = [time.to_i, format, link].compact
+          timestamp = time.respond_to?(:to_i) ? time.to_i : time.to_time.to_i # DateTime has no to_i
+          args = [timestamp, format, link].compact
           "<!date^#{args.join('^')}|#{text || time}>"
         end
 

@@ -92,6 +92,15 @@ describe Slack::Messages::Formatting do
       expect(formatting.date(time)).to eq "<!date^#{timestamp}^{date_num} {time_secs}|#{time}>"
     end
 
+    it 'formats a DateTime' do
+      date_time = DateTime.new(2023, 6, 30, 18, 39, 46)
+      expect(formatting.date(date_time)).to eq "<!date^1688150386^{date_num} {time_secs}|#{date_time}>"
+    end
+
+    it 'formats an Integer' do
+      expect(formatting.date(1_688_150_386)).to eq '<!date^1688150386^{date_num} {time_secs}|1688150386>'
+    end
+
     it 'can use custom format' do
       expect(formatting.date(time, format: custom_format)).to eq "<!date^#{timestamp}^#{custom_format}|#{time}>"
     end

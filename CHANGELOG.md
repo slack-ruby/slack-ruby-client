@@ -4,6 +4,7 @@
 * [#634](https://github.com/slack-ruby/slack-ruby-client/pull/634): Update danger-pr-comment to 0.4.0 - [@dblock](https://github.com/dblock).
 * [#634](https://github.com/slack-ruby/slack-ruby-client/pull/634): Upgrade ruby-gem-release to 0.12.0 - [@dblock](https://github.com/dblock).
 * [#633](https://github.com/slack-ruby/slack-ruby-client/pull/633): Fix `Slack::Messages::Formatting.unescape` adding `@` before the text of a date - [@vikashagarwal](https://github.com/vikashagarwal).
+* [#636](https://github.com/slack-ruby/slack-ruby-client/pull/636): Fix `Slack::Messages::Formatting.date` raising `NoMethodError` for a `DateTime` without ActiveSupport - [@vikashagarwal](https://github.com/vikashagarwal).
 * Your contribution here.
 
 ### 3.5.1 (2026/12/26)
