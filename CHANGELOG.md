@@ -5,6 +5,7 @@
 * [#634](https://github.com/slack-ruby/slack-ruby-client/pull/634): Upgrade ruby-gem-release to 0.12.0 - [@dblock](https://github.com/dblock).
 * [#633](https://github.com/slack-ruby/slack-ruby-client/pull/633): Fix `Slack::Messages::Formatting.unescape` adding `@` before the text of a date - [@vikashagarwal](https://github.com/vikashagarwal).
 * [#636](https://github.com/slack-ruby/slack-ruby-client/pull/636): Fix `Slack::Messages::Formatting.date` raising `NoMethodError` for a `DateTime` without ActiveSupport - [@vikashagarwal](https://github.com/vikashagarwal).
+* [#637](https://github.com/slack-ruby/slack-ruby-client/pull/637): Fix `Slack::Messages::Formatting.unescape` of user group mentions, which returned `@@handle` or `@subteam^ID` - [@9mk8](https://github.com/9mk8).
 * Your contribution here.
 
 ### 3.5.1 (2026/12/26)

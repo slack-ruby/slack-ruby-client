@@ -93,7 +93,11 @@ module Slack
           rhs = dt.split('|', 2).last
           case match[:sign]
           when '@', '!'
-            dt.start_with?('date^') ? rhs : "@#{rhs}"
+            return rhs if dt.start_with?('date^')
+
+            # A user group label already starts with @, and a group without a label is shown by its ID.
+            rhs = rhs.delete_prefix('subteam^').delete_prefix('@') if dt.start_with?('subteam^')
+            "@#{rhs}"
           when '#'
             "##{rhs}"
           else
