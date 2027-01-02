@@ -181,6 +181,22 @@ describe Slack::Messages::Formatting do
       expect(formatting.markdown('[Le link](https://theuselessweb.site)')).to eq '<https://theuselessweb.site|Le link>'
     end
 
+    it 'formats a link with parentheses in its URL' do
+      expect(formatting.markdown('see [Ruby](https://en.wikipedia.org/wiki/Ruby_(programming_language)).')).to(
+        eq('see <https://en.wikipedia.org/wiki/Ruby_(programming_language)|Ruby>.')
+      )
+    end
+
+    it 'formats a link after other brackets' do
+      expect(formatting.markdown('- [ ] Read [the docs](https://example.com)')).to(
+        eq('- [ ] Read <https://example.com|the docs>')
+      )
+    end
+
+    it 'formats a link with brackets in its text' do
+      expect(formatting.markdown('[Fix [#12] now](https://example.com)')).to eq '<https://example.com|Fix [#12] now>'
+    end
+
     it 'formats nested markdown' do
       expect(formatting.markdown('**[Le **bold and ~~struckout with *italic*~~** link](https://theuselessweb.site)**')).to(
         eq '*<https://theuselessweb.site|Le *bold and ~struckout with _italic_~* link>*'
@@ -234,7 +250,7 @@ describe Slack::Messages::Formatting do
             .gsub(/\*\*\*(.*?)\*\*\*/, '*_\1_*')
             .gsub(/\*\*(.*?)\*\*/, '*\1*')
             .gsub(/~~(.*?)~~/, '~\1~')
-            .gsub(/\[(.*?)\]\((.*?)\)/, '<\2|\1>')
+            .gsub(/\[((?:\[[^\[\]\n]*\]|[^\[\]\n])*)\]\(((?:\([^()\n]*\)|[^)\n])*)\)/, '<\2|\1>')
         end
       end
     end
