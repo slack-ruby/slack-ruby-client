@@ -187,6 +187,12 @@ describe Slack::Messages::Formatting do
       )
     end
 
+    it 'formats the link after one with an unclosed parenthesis in its URL' do
+      expect(formatting.markdown('[a](https://example.com/a_(b) and [c](https://example.com/c)')).to(
+        eq('<https://example.com/a_(b|a> and <https://example.com/c|c>')
+      )
+    end
+
     it 'formats a link after other brackets' do
       expect(formatting.markdown('- [ ] Read [the docs](https://example.com)')).to(
         eq('- [ ] Read <https://example.com|the docs>')
@@ -250,7 +256,7 @@ describe Slack::Messages::Formatting do
             .gsub(/\*\*\*(.*?)\*\*\*/, '*_\1_*')
             .gsub(/\*\*(.*?)\*\*/, '*\1*')
             .gsub(/~~(.*?)~~/, '~\1~')
-            .gsub(/\[((?:\[[^\[\]\n]*\]|[^\[\]\n])*)\]\(((?:\([^()\n]*\)|[^)\n])*)\)/, '<\2|\1>')
+            .gsub(/\[((?:\[[^\[\]\n]*\]|[^\[\]\n])*)\]\(((?:\([^()\n]*\)|[^()\n])*|[^)\n]*)\)/, '<\2|\1>')
         end
       end
     end

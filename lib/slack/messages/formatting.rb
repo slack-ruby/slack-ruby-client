@@ -83,7 +83,7 @@ module Slack
           end
           text = text.gsub(/~~(.*?)~~/, '~\1~') if text.include?('~~') # strikethrough
           if text.include?('](') # links
-            text = text.gsub(/\[((?:\[[^\[\]\n]*\]|[^\[\]\n])*)\]\(((?:\([^()\n]*\)|[^)\n])*)\)/, '<\2|\1>')
+            text = text.gsub(/\[((?:\[[^\[\]\n]*\]|[^\[\]\n])*)\]\(((?:\([^()\n]*\)|[^()\n])*|[^)\n]*)\)/, '<\2|\1>')
           end
           text
         end
