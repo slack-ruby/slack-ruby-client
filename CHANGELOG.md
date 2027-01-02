@@ -7,6 +7,7 @@
 * [#636](https://github.com/slack-ruby/slack-ruby-client/pull/636): Fix `Slack::Messages::Formatting.date` raising `NoMethodError` for a `DateTime` without ActiveSupport - [@vikashagarwal](https://github.com/vikashagarwal).
 * [#637](https://github.com/slack-ruby/slack-ruby-client/pull/637): Fix `Slack::Messages::Formatting.unescape` of user group mentions, which returned `@@handle` or `@subteam^ID` - [@9mk8](https://github.com/9mk8).
 * [#639](https://github.com/slack-ruby/slack-ruby-client/pull/639): Fix `Slack::Messages::Formatting.markdown` breaking links that follow other brackets or have parentheses in their URL - [@vikashagarwal](https://github.com/vikashagarwal).
+* [#640](https://github.com/slack-ruby/slack-ruby-client/pull/640): Fix `Slack::Messages::Formatting.markdown` merging two links when the URL of the first has an unmatched parenthesis - [@vikashagarwal](https://github.com/vikashagarwal).
 * Your contribution here.
 
 ### 3.5.1 (2026/12/26)
